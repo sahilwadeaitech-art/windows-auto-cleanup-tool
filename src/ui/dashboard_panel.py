@@ -1,6 +1,5 @@
 """
-Dashboard panel - main landing view.
-Shows system overview, quick stats, health score, and recent activity.
+Dashboard — the main landing view with system health, stats, and storage overview.
 """
 
 import customtkinter as ctk

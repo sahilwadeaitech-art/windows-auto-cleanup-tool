@@ -1,6 +1,5 @@
 """
-Main application window.
-Sets up the root CustomTkinter window, sidebar navigation, and content area.
+Main app window — sidebar + content area layout.
 """
 
 import customtkinter as ctk

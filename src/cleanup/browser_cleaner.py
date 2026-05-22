@@ -1,6 +1,6 @@
 """
-Browser cache cleanup module.
-Supports Chrome, Firefox, Edge, and Brave cache directories.
+Browser cache cleanup — supports Chrome, Edge, Firefox, and Brave.
+Detects which browsers are installed by checking if their cache dirs exist.
 """
 
 import os

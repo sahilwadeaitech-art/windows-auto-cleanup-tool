@@ -1,6 +1,5 @@
 """
-Configuration manager for SystemFlow.
-Handles loading/saving user preferences and cleanup settings.
+Config management — loads/saves user prefs and cleanup stats to JSON.
 """
 
 import json

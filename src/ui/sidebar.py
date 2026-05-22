@@ -1,6 +1,5 @@
 """
-Sidebar navigation component.
-Fixed left panel with nav items and branding footer.
+Left sidebar — nav buttons + app branding.
 """
 
 import customtkinter as ctk

@@ -1,6 +1,5 @@
 """
-Reusable UI components.
-Shared widgets used across multiple panels.
+Shared UI widgets — stat cards, buttons, progress modal, etc.
 """
 
 import customtkinter as ctk

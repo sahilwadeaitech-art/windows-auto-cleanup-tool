@@ -1,6 +1,5 @@
 """
-Temporary file cleanup module.
-Handles Windows system temp and user-specific temp directories.
+Handles cleanup of Windows temp and user temp directories.
 """
 
 import os

@@ -1,5 +1,5 @@
 """
-Settings panel - user preferences and configuration.
+Settings panel — preferences toggles and about info.
 """
 
 import customtkinter as ctk

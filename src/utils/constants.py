@@ -1,6 +1,5 @@
 """
-Application-wide constants and theme configuration.
-Centralizes all color values, sizing, and path definitions.
+App-wide constants, theme colors, and sizing defaults.
 """
 
 import os
