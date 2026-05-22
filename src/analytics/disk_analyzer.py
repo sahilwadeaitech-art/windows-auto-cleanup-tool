@@ -1,27 +1,18 @@
 """
-Disk usage analyzer.
-Provides storage insights including per-drive breakdown and usage trends.
+Disk usage analysis — per-drive stats and health scoring.
 """
 
 import psutil
-from typing import List
 
 from src.utils.helpers import format_bytes, is_windows
 
 
 class DiskAnalyzer:
-    """Analyzes disk usage across all mounted drives."""
 
-    def get_all_drives(self) -> List[dict]:
-        """
-        Get usage statistics for all available disk partitions.
-        Returns a list of drive info dicts with usage percentages.
-        """
+    def get_all_drives(self) -> list:
+        """Get usage info for all mounted partitions."""
         drives = []
-
-        partitions = psutil.disk_partitions(all=False)
-
-        for partition in partitions:
+        for partition in psutil.disk_partitions(all=False):
             try:
                 usage = psutil.disk_usage(partition.mountpoint)
                 drives.append({
@@ -37,30 +28,20 @@ class DiskAnalyzer:
                     "free_display": format_bytes(usage.free)
                 })
             except (PermissionError, OSError):
-                # Some partitions may not be accessible
                 continue
-
         return drives
 
     def get_primary_drive(self) -> dict:
-        """Get usage info for the primary system drive (usually C:)."""
+        """Get the C: drive (or first available as fallback)."""
         drives = self.get_all_drives()
-
-        # On Windows, look for C: drive
         for drive in drives:
             if is_windows() and "C:" in drive["device"]:
                 return drive
-
-        # Fallback to first available drive
         return drives[0] if drives else self._empty_drive()
 
     def get_storage_summary(self) -> dict:
-        """
-        Aggregate storage summary across all drives.
-        Useful for the dashboard overview card.
-        """
+        """Aggregate stats across all drives."""
         drives = self.get_all_drives()
-
         total_space = sum(d["total"] for d in drives)
         total_used = sum(d["used"] for d in drives)
         total_free = sum(d["free"] for d in drives)
@@ -78,19 +59,9 @@ class DiskAnalyzer:
         }
 
     def get_health_score(self) -> dict:
-        """
-        Calculate a simple disk health score based on free space.
-        Score ranges from 0-100, where 100 = plenty of free space.
-        """
+        """Simple 0-100 score based on free space on the primary drive."""
         primary = self.get_primary_drive()
         percent_used = primary.get("percent", 0)
-
-        # Scoring logic:
-        # < 50% used = excellent (90-100)
-        # 50-70% used = good (70-89)
-        # 70-85% used = fair (50-69)
-        # 85-95% used = warning (25-49)
-        # > 95% used = critical (0-24)
 
         if percent_used < 50:
             score = 90 + int((50 - percent_used) / 5)
@@ -109,25 +80,11 @@ class DiskAnalyzer:
             status = "critical"
 
         score = max(0, min(100, score))
-
-        return {
-            "score": score,
-            "status": status,
-            "percent_used": percent_used,
-            "drive": primary.get("device", "Unknown")
-        }
+        return {"score": score, "status": status, "percent_used": percent_used, "drive": primary.get("device", "Unknown")}
 
     def _empty_drive(self) -> dict:
-        """Fallback for when no drives are accessible."""
         return {
-            "device": "Unknown",
-            "mountpoint": "/",
-            "fstype": "unknown",
-            "total": 0,
-            "used": 0,
-            "free": 0,
-            "percent": 0,
-            "total_display": "0 B",
-            "used_display": "0 B",
-            "free_display": "0 B"
+            "device": "Unknown", "mountpoint": "/", "fstype": "unknown",
+            "total": 0, "used": 0, "free": 0, "percent": 0,
+            "total_display": "0 B", "used_display": "0 B", "free_display": "0 B"
         }

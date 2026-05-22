@@ -1,6 +1,5 @@
 """
-Cleanup panel - main cleaning interface.
-Allows users to scan for junk files and execute cleanup operations.
+Cleanup panel — scan for junk, toggle categories, run cleanup with progress.
 """
 
 import customtkinter as ctk

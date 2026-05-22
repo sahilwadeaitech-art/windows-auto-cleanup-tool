@@ -1,7 +1,6 @@
 """
-Windows Prefetch cleanup module.
-Clears prefetch data that accumulates over time.
-Requires administrator privileges for full access.
+Prefetch folder cleanup.
+Needs admin for full access — will silently skip files it can't touch.
 """
 
 from pathlib import Path

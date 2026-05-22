@@ -1,6 +1,6 @@
 """
-Recycle Bin cleanup module.
-Empties the Windows Recycle Bin using shell commands.
+Recycle Bin cleanup via PowerShell.
+Uses COM objects to estimate size, then Clear-RecycleBin to empty.
 """
 
 import subprocess

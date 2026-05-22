@@ -1,6 +1,5 @@
 """
-Quick Tools panel - system utility actions and startup viewer.
-One-click buttons for common maintenance tasks.
+Quick tools — one-click system actions + startup app viewer.
 """
 
 import customtkinter as ctk

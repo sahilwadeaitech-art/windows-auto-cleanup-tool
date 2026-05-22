@@ -1,6 +1,5 @@
 """
-Analytics panel - cleanup history and disk insights.
-Shows charts, trends, and storage breakdown.
+Analytics panel — cleanup history, weekly stats, and storage breakdown.
 """
 
 import customtkinter as ctk

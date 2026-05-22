@@ -1,6 +1,5 @@
 """
-General-purpose helper functions used across the application.
-Formatting, file operations, system checks, etc.
+Misc helper functions — formatting, file ops, system checks.
 """
 
 import os

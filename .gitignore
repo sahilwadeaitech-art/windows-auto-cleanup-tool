@@ -8,7 +8,7 @@ dist/
 build/
 *.egg
 
-# Virtual environment
+# Virtual envs
 venv/
 env/
 .venv/
@@ -18,18 +18,21 @@ env/
 .idea/
 *.swp
 *.swo
+*.sublime-project
+*.sublime-workspace
 
-# OS
+# OS junk
 Thumbs.db
 .DS_Store
 desktop.ini
 
-# Build artifacts
+# Executables (pyinstaller output)
 *.exe
 *.spec
 
-# Reports (generated at runtime)
+# App data (generated at runtime)
+data/
 reports/*.txt
 
-# Local config
+# Env vars
 .env

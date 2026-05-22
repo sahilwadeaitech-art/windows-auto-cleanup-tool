@@ -1,202 +1,164 @@
-# SystemFlow — Windows Auto Cleanup Tool
+<p align="center">
+  <img src="assets/screenshots/banner.png" alt="SystemFlow Banner" width="800"/>
+</p>
 
-A lightweight Windows optimization utility built with Python and CustomTkinter. SystemFlow provides a modern dark-themed interface for cleaning temporary files, analyzing disk usage, managing startup applications, and running quick system maintenance tasks.
+<h1 align="center">SystemFlow</h1>
 
-![Python](https://img.shields.io/badge/Python-3.9+-3776AB?logo=python&logoColor=white)
-![Platform](https://img.shields.io/badge/Platform-Windows%207%2F8%2F10%2F11-0078D4?logo=windows&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-green)
-![Version](https://img.shields.io/badge/Version-1.2.0-10B981)
+<p align="center">
+  <strong>Windows cleanup & optimization tool with a modern dashboard UI.</strong><br>
+  Built with Python, CustomTkinter, and psutil.
+</p>
+
+<p align="center">
+  <a href="#features">Features</a> •
+  <a href="#screenshots">Screenshots</a> •
+  <a href="#installation">Installation</a> •
+  <a href="#usage">Usage</a> •
+  <a href="#architecture">Architecture</a> •
+  <a href="#roadmap">Roadmap</a> •
+  <a href="#license">License</a>
+</p>
 
 ---
 
 ## Overview
 
-SystemFlow is a desktop utility designed for everyday system maintenance. It scans and removes junk files (temp data, browser caches, prefetch), provides real-time disk health insights, and offers one-click tools for common tasks like flushing DNS or restarting Explorer.
+SystemFlow is a desktop utility for Windows that helps clean up temp files, browser caches, prefetch data, and recycle bin contents — all from a dark-themed dashboard with real-time disk analytics.
 
-The goal is simple: keep your PC running clean without the bloat of enterprise cleanup suites.
-
----
+I built this because I wanted something lighter than CCleaner that I could actually understand and customize. The UI is designed to feel modern without being overwhelming — just a clean sidebar layout with animated stats.
 
 ## Features
 
-**Cleanup Engine**
-- Windows temp file removal
-- User temp directory cleanup
-- Browser cache clearing (Chrome, Edge, Firefox, Brave)
-- Recycle Bin emptying
-- Prefetch data cleanup
-
-**Dashboard**
-- System health score (0–100)
-- Disk usage overview with per-drive breakdown
-- CPU, RAM, and uptime monitoring
-- Cleanup history and lifetime statistics
-
-**Quick Tools**
-- Flush DNS cache
-- Clear icon/thumbnail caches
-- Restart Windows Explorer
-- Open Task Manager / Disk Cleanup
-- Reset network stack
-- Clear recent file history
-
-**Analytics**
-- Cleanup history tracking with daily breakdown
-- Weekly/monthly summaries
-- Storage trend insights
-- Per-drive usage visualization
-
-**Startup Viewer**
-- Lists applications that launch at boot
-- Reads from registry and startup folders
-- Shows source (user/system) for each entry
-
-**Report Generation**
-- Automatic TXT cleanup reports
-- Includes file counts, freed space, timestamps
-- Optimization scan summaries
-
----
+- **One-click cleanup** — temp files, browser cache, prefetch data, recycle bin
+- **Disk health scoring** — simple 0–100 score based on drive usage
+- **Storage analytics** — per-drive breakdown with historical charts
+- **Startup manager** — view programs that run on boot (registry + startup folders)
+- **Quick actions** — flush DNS, restart explorer, clear icon/thumbnail caches
+- **Cleanup reports** — auto-generated .txt summaries saved to `reports/`
+- **System overview** — CPU, RAM, uptime, top processes
+- **Dark mode UI** — emerald accent theme, card-based layout
 
 ## Screenshots
 
-> Screenshots will be added after first release build.
+<p align="center">
+  <img src="assets/screenshots/dashboard.png" alt="Dashboard" width="700"/>
+</p>
 
-| Dashboard | Cleanup | Analytics |
-|-----------|---------|-----------|
-| *coming soon* | *coming soon* | *coming soon* |
+<p align="center">
+  <em>Main dashboard with health score and storage breakdown</em>
+</p>
 
----
+> More screenshots coming as UI matures.
 
-## Technologies Used
+## Technologies
 
-| Technology | Purpose |
-|------------|---------|
-| Python 3.9+ | Core language |
-| CustomTkinter | Modern UI framework |
-| psutil | System metrics (CPU, RAM, disk) |
-| Pillow | Image handling for icons |
-| matplotlib | Chart rendering (optional) |
-| pathlib / shutil | File system operations |
-| subprocess | Windows shell commands |
-
----
+| Component | Stack |
+|-----------|-------|
+| UI Framework | [CustomTkinter](https://github.com/TomSchimansky/CustomTkinter) |
+| System Data | [psutil](https://github.com/giampaolo/psutil) |
+| Charts | Matplotlib (embedded) |
+| Language | Python 3.10+ |
+| Platform | Windows 10/11 |
 
 ## Installation
 
-### Prerequisites
-- Python 3.9 or higher
-- Windows 7/8/10/11 (functionality degrades gracefully on other platforms)
-
-### Setup
-
 ```bash
-# Clone the repository
-git clone https://github.com/sahilwadeaitech-art/windows-auto-cleanup-tool.git
+# clone the repo
+git clone https://github.com/Sahilwadeaitech/windows-auto-cleanup-tool.git
 cd windows-auto-cleanup-tool
 
-# Create virtual environment (recommended)
+# set up virtual environment (recommended)
 python -m venv venv
 venv\Scripts\activate
 
-# Install dependencies
+# install dependencies
 pip install -r requirements.txt
 ```
 
-### Run
+## Usage
 
 ```bash
 python main.py
 ```
 
-> **Note:** Some features (prefetch cleanup, network reset) require running as Administrator for full access.
+The app opens a dark-themed window with a sidebar. Navigate between panels:
 
----
+- **Dashboard** — system stats + health score
+- **Cleanup** — scan and remove junk files
+- **Analytics** — storage trends and history
+- **Optimization** — startup apps, quick actions
+- **Reports** — view past cleanup summaries
 
-## Usage
+> Some features (prefetch cleanup, network reset) require running as administrator.
 
-1. **Dashboard** — Check your system health score and disk usage at a glance.
-2. **Cleanup** — Toggle categories on/off, scan for junk, then run cleanup with progress tracking.
-3. **Analytics** — Review cleanup history and storage trends over time.
-4. **Quick Tools** — Run one-click maintenance actions (DNS flush, cache clear, etc.).
-5. **Settings** — Toggle report generation, confirmation prompts, and animation preferences.
-
-Reports are saved to the `reports/` folder after each cleanup.
-
----
-
-## Project Structure
+## Architecture
 
 ```
 windows-auto-cleanup-tool/
-│
+├── main.py                    # entry point
+├── requirements.txt
 ├── assets/
-│   ├── icons/           # App icons
-│   ├── screenshots/     # UI screenshots
-│   └── themes/          # Theme assets
-│
-├── docs/                # Documentation
-├── reports/             # Generated cleanup reports
-│
+│   ├── icons/
+│   ├── screenshots/
+│   └── themes/
+├── reports/                   # generated cleanup reports
 ├── src/
-│   ├── ui/              # CustomTkinter panels and components
-│   ├── cleanup/         # Temp, browser, recycle bin, prefetch cleaners
-│   ├── optimization/    # Startup viewer, quick system actions
-│   ├── analytics/       # Disk analysis, stats tracking
-│   ├── services/        # Report generation, system info
-│   ├── utils/           # Config, helpers, constants
-│   └── animations/      # Smooth UI transition utilities
-│
-├── main.py              # Application entry point
-├── requirements.txt     # Python dependencies
-├── LICENSE              # MIT License
-└── README.md
+│   ├── analytics/             # disk analysis, stats tracking
+│   ├── animations/            # UI transition helpers
+│   ├── cleanup/               # temp, browser, prefetch, recycle bin
+│   ├── optimization/          # startup manager, quick actions
+│   ├── services/              # system info, report generator
+│   ├── ui/                    # panels, sidebar, widgets
+│   └── utils/                 # config, constants, helpers
+└── docs/
 ```
 
----
+## Roadmap
 
-## Building Executable
+Things I'm planning to add when I get around to it:
 
-To create a standalone `.exe` for distribution:
+- [ ] Scheduled cleanup (task scheduler integration)
+- [ ] Duplicate file finder
+- [ ] Large file scanner
+- [ ] Export analytics to CSV
+- [ ] System tray mode
+- [ ] Custom theme editor
+- [ ] Portable .exe build with PyInstaller
 
-```bash
-pip install pyinstaller
+## Changelog
 
-pyinstaller --onefile --windowed --name SystemFlow --icon=assets/icons/app_icon.ico main.py
-```
+### v1.2.0 (Current)
+- Added analytics panel with cleanup history charts
+- Startup manager with registry + folder scanning
+- Quick actions (DNS flush, explorer restart, etc.)
+- Cleanup report generation
 
-The executable will be in the `dist/` folder.
+### v1.1.0
+- Browser cache detection (Chrome, Edge, Firefox, Brave)
+- Disk health scoring
+- Improved dark mode consistency
+- Progress bar animations during cleanup
 
-For a portable build (no installation required):
-```bash
-pyinstaller --onedir --windowed --name SystemFlow main.py
-```
-
----
-
-## Future Improvements
-
-- [ ] Scheduled cleanup (daily/weekly automation)
-- [ ] System health scoring with trend analysis
-- [ ] Startup app disable/enable toggle
-- [ ] Smart cleanup recommendations based on usage patterns
-- [ ] Advanced storage analytics with category breakdown
-- [ ] Tray icon with background monitoring
-- [ ] Auto-update mechanism
-- [ ] Localization support
-
----
+### v1.0.0
+- Initial release
+- Temp file and prefetch cleanup
+- Basic dashboard with system stats
+- Recycle bin emptying via PowerShell
 
 ## Contributing
 
-This is a personal project, but suggestions and bug reports are welcome via Issues.
-
----
+Pull requests welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
 
 ## License
 
-MIT License — see [LICENSE](LICENSE) for details.
+[MIT License](LICENSE) — Sahil Wade
+
+## Code of Conduct
+
+This project follows a [Code of Conduct](CODE_OF_CONDUCT.md). Be respectful.
 
 ---
 
-Built by [Sahil Wade](https://github.com/sahilwadeaitech-art)
+<p align="center">
+  Made by <a href="https://github.com/Sahilwadeaitech">Sahil Wade</a>
+</p>

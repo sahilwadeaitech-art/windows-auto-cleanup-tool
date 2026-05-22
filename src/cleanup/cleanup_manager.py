@@ -1,6 +1,6 @@
 """
-Cleanup Manager - orchestrates all cleanup operations.
-Provides a unified interface for scanning and cleaning across all modules.
+Central cleanup coordinator — ties all the individual cleaners together
+and handles scan/clean orchestration.
 """
 
 from typing import Callable
